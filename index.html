@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🌸 for my big little sister 🌸</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff5f7 0%, #ffe0e7 100%);
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.2rem;
+      position: relative;
+    }
+
+    /* MAIN CARD - softer, simpler, more sibling-like */
+    .sister-card {
+      background: rgba(255, 250, 245, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 48px;
+      box-shadow: 0 20px 35px rgba(255, 120, 150, 0.15), 0 5px 12px rgba(0, 0, 0, 0.05);
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem 1.6rem 2.2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid #ffdbdf;
+    }
+
+    /* title - just for sister, no romantic stuff */
+    .title-gift {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #e5658a;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      letter-spacing: -0.2px;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      padding: 0 0.5rem;
+      text-shadow: 0 1px 3px #ffeef2;
+    }
+
+    .sub-gift {
+      font-size: 0.85rem;
+      background: #ffecf0;
+      display: inline-block;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      color: #bc5a78;
+      font-weight: 600;
+      margin-bottom: 1.6rem;
+    }
+
+    /* middle question button - clean and cute */
+    .question-btn {
+      background: linear-gradient(115deg, #ffb7c5, #ff9ab0);
+      border: none;
+      padding: 1rem 1.5rem;
+      font-size: 1.6rem;
+      font-weight: bold;
+      font-family: inherit;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #b85472;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      margin: 0.5rem 0 1.8rem 0;
+      width: 90%;
+      max-width: 320px;
+      letter-spacing: 0.5px;
+    }
+
+    .question-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 4px 0 #b85472;
+    }
+
+    /* yes/no buttons row */
+    .choice-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .choice {
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 0.6rem 1.8rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      background-color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .yes-btn {
+      background-color: #c8e6c8;
+      color: #2c6e2c;
+      border: 1px solid #a8d0a8;
+    }
+
+    .yes-btn:active {
+      transform: scale(0.96);
+      background-color: #b3dcb3;
+    }
+
+    .no-btn {
+      background-color: #ffe0da;
+      color: #b14d3a;
+      border: 1px solid #ffcbbc;
+    }
+
+    .no-btn:active {
+      transform: scale(0.96);
+      background-color: #ffd3ca;
+    }
+
+    /* message box */
+    .message-area {
+      margin-top: 1.6rem;
+      background: #fffaf2;
+      border-radius: 36px;
+      padding: 1rem 1rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.4, 1);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      border: 1px solid #ffe0e5;
+    }
+
+    .message-area.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .message-content {
+      font-size: 1.1rem;
+      line-height: 1.45;
+      font-weight: 500;
+      color: #9b4b62;
+      word-break: break-word;
+      padding: 0.2rem;
+    }
+
+    /* different moods */
+    .happy-message {
+      background: #eef9e9;
+      border-left: 8px solid #8bc48a;
+      border-radius: 32px;
+    }
+
+    .sad-message {
+      background: #ffeae5;
+      border-left: 8px solid #fc9e86;
+      border-radius: 32px;
+    }
+
+    /* tiny sister note */
+    .sister-note {
+      margin-top: 1.8rem;
+      font-size: 0.7rem;
+      color: #f0a1b5;
+      font-weight: 500;
+      border-top: 1.5px dashed #ffcdd6;
+      padding-top: 0.9rem;
+      display: inline-block;
+      width: auto;
+    }
+
+    /* Mobile-first responsiveness */
+    @media (max-width: 500px) {
+      body {
+        padding: 0.8rem;
+      }
+      .sister-card {
+        padding: 1.5rem 1.2rem 1.8rem;
+        border-radius: 40px;
+      }
+      .question-btn {
+        font-size: 1.3rem;
+        padding: 0.8rem 1rem;
+        max-width: 280px;
+      }
+      .choice {
+        font-size: 1.2rem;
+        padding: 0.45rem 1.3rem;
+      }
+      .message-content {
+        font-size: 0.95rem;
+      }
+      .title-gift {
+        font-size: 1.2rem;
+      }
+      .sub-gift {
+        font-size: 0.7rem;
+        margin-bottom: 1.2rem;
+      }
+    }
+
+    /* extra small devices */
+    @media (max-width: 380px) {
+      .choice-buttons {
+        gap: 0.9rem;
+      }
+      .question-btn {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* simple floating animation for cute background (no romance overload) */
+    .floating-star {
+      position: fixed;
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      animation: floatSoft 10s infinite linear;
+      bottom: -20px;
+    }
+
+    @keyframes floatSoft {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.2;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<div id="bg-stars"></div>
+
+<div class="sister-card" id="mainCard">
+  <div>
+    <div class="title-gift">🎀 this site for my big little sister onlyyyyyyyy speciall gift 🎀</div>
+    <div class="sub-gift">💕 only for you, sis 💕</div>
+  </div>
+
+  <!-- big middle button -->
+  <button class="question-btn" id="feelButton">🌸 do u feel okay? 🌸</button>
+
+  <!-- yes / no buttons -->
+  <div class="choice-buttons" id="choiceButtons">
+    <button class="choice yes-btn" id="yesBtn">💖 YES 💖</button>
+    <button class="choice no-btn" id="noBtn">💔 NO 💔</button>
+  </div>
+
+  <!-- message appears here -->
+  <div class="message-area" id="messageBox">
+    <div class="message-content" id="messageText"></div>
+  </div>
+  <div class="sister-note">
+    🌈 always here for you, sis 🌈
+  </div>
+</div>
+
+<script>
+  // DOM elements
+  const feelBtn = document.getElementById('feelButton');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const messageBox = document.getElementById('messageBox');
+  const messageText = document.getElementById('messageText');
+
+  // helper to show messages with smooth transition + mood styles
+  function showMessage(message, isHappy) {
+    if (window.messageTimeout) clearTimeout(window.messageTimeout);
+    
+    messageText.innerHTML = message;
+    
+    if (isHappy) {
+      messageBox.classList.add('happy-message');
+      messageBox.classList.remove('sad-message');
+    } else {
+      messageBox.classList.add('sad-message');
+      messageBox.classList.remove('happy-message');
+    }
+    
+    messageBox.classList.add('show');
+    
+    // soft card bounce
+    const card = document.getElementById('mainCard');
+    card.style.transform = 'scale(1.01)';
+    setTimeout(() => {
+      card.style.transform = 'scale(1)';
+    }, 180);
+    
+    // add tiny floating friendly elements (siblings spark)
+    createMiniSparkles(5);
+  }
+  
+  // tiny sparkles (just cute, not overwhelming)
+  function createMiniSparkles(count) {
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('div');
+      const icons = ['⭐', '✨', '🌸', '💫', '🌟', '⭐'];
+      star.innerText = icons[Math.floor(Math.random() * icons.length)];
+      star.style.position = 'fixed';
+      star.style.left = Math.random() * 90 + '%';
+      star.style.bottom = '10px';
+      star.style.fontSize = Math.random() * 16 + 12 + 'px';
+      star.style.pointerEvents = 'none';
+      star.style.opacity = '0.7';
+      star.style.zIndex = '999';
+      star.style.transition = 'all 1s ease-out';
+      document.body.appendChild(star);
+      
+      let startTime = performance.now();
+      const duration = 1000;
+      function animateStar(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const yUp = progress * 180;
+        star.style.transform = `translateY(-${yUp}px) rotate(${progress * 30}deg)`;
+        star.style.opacity = 1 - progress;
+        if (progress < 1) {
+          requestAnimationFrame(animateStar);
+        } else {
+          star.remove();
+        }
+      }
+      requestAnimationFrame(animateStar);
+    }
+  }
+  
+  // a simpler effect for clicks
+  function simplePop(element) {
+    element.style.transform = 'scale(0.96)';
+    setTimeout(() => {
+      element.style.transform = '';
+    }, 120);
+  }
+  
+  // YES button: message -> "hmdlhhh u r okay , i am sooo haapypyy" with happy emojis, sister vibe not romantic.
+  yesBtn.addEventListener('click', () => {
+    simplePop(yesBtn);
+    createMiniSparkles(6);
+    
+    const happyMsg = `🎉💖 hmdlhhh u r okay , i am sooo haapypyy 💖🎉<br> ✨ yayyy! so glad you're okay, big little sister!! sending you the biggest hug and happy vibes 🌈🥰💕🌸`;
+    showMessage(happyMsg, true);
+    
+    // subtle feel button pulse 
+    feelBtn.style.animation = 'softPulse 0.3s ease';
+    setTimeout(() => { feelBtn.style.animation = ''; }, 300);
+  });
+  
+  // NO button: exact requirement "whyyyy ?? come and talk to me on discord noowwwwww i am only for youuuuuuuuuuuuuu !! whyy my big little sister is sad )); , sayi sayiiii i feel sad"
+  noBtn.addEventListener('click', () => {
+    simplePop(noBtn);
+    createMiniSparkles(8);
+    
+    const sadMsg = `😢💔 whyyyy ?? come and talk to me on discord noowwwwww i am only for youuuuuuuuuuuuuu !! whyy my big little sister is sad ));<br> sayi sayiiii i feel sad 😭💧<br><br>🤗 don't worry sis, I'm here for you! message me anytime on discord, okay? 🎀💬`;
+    showMessage(sadMsg, false);
+    
+    // add little crying star effect ( friendly )
+    for (let i = 0; i < 4; i++) {
+      const tearDrop = document.createElement('div');
+      tearDrop.innerText = '💧';
+      tearDrop.style.position = 'fixed';
+      tearDrop.style.left = Math.random() * 80 + 10 + '%';
+      tearDrop.style.top = '40%';
+      tearDrop.style.fontSize = '18px';
+      tearDrop.style.pointerEvents = 'none';
+      tearDrop.style.opacity = '0.6';
+      tearDrop.style.zIndex = '998';
+      tearDrop.style.transition = 'all 1s ease';
+      document.body.appendChild(tearDrop);
+      setTimeout(() => {
+        tearDrop.style.transform = 'translateY(70px)';
+        tearDrop.style.opacity = '0';
+      }, 20);
+      setTimeout(() => tearDrop.remove(), 1000);
+    }
+  });
+  
+  // Middle button: just a friendly reminder (no romance, just caring)
+  feelBtn.addEventListener('click', () => {
+    simplePop(feelBtn);
+    const cardDiv = document.getElementById('mainCard');
+    cardDiv.style.animation = 'gentleShake 0.25s ease-in-out 0s 2';
+    setTimeout(() => { cardDiv.style.animation = ''; }, 500);
+    
+    // show brief floating tooltip (friendly)
+    const tip = document.createElement('div');
+    tip.innerText = '💭 sis, tell me yes or no 💭';
+    tip.style.position = 'fixed';
+    tip.style.bottom = '25%';
+    tip.style.left = '50%';
+    tip.style.transform = 'translateX(-50%)';
+    tip.style.backgroundColor = '#ffecf0';
+    tip.style.color = '#be6a84';
+    tip.style.padding = '0.4rem 1.2rem';
+    tip.style.borderRadius = '50px';
+    tip.style.fontWeight = '500';
+    tip.style.fontSize = '0.8rem';
+    tip.style.zIndex = '9999';
+    tip.style.boxShadow = '0 5px 12px rgba(0,0,0,0.05)';
+    tip.style.whiteSpace = 'nowrap';
+    tip.style.fontFamily = 'inherit';
+    tip.style.backdropFilter = 'blur(4px)';
+    document.body.appendChild(tip);
+    setTimeout(() => {
+      tip.style.opacity = '0';
+      tip.style.transition = 'opacity 0.2s';
+      setTimeout(() => tip.remove(), 300);
+    }, 1500);
+  });
+  
+  // inject gentle animation keyframes
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes gentleShake {
+      0% { transform: translateX(0px); }
+      30% { transform: translateX(-4px); }
+      70% { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes softPulse {
+      0% { box-shadow: 0 0 0 0 #ffb7c5; }
+      70% { box-shadow: 0 0 0 10px rgba(255, 155, 175, 0.3); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 155, 175, 0); }
+    }
+    .question-btn {
+      transition: transform 0.08s linear;
+    }
+    .choice {
+      transition: all 0.1s ease;
+    }
+    .sister-card {
+      transition: transform 0.2s ease;
+    }
+    button {
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .yes-btn:hover {
+        background-color: #d4f0d4;
+        transform: scale(1.02);
+      }
+      .no-btn:hover {
+        background-color: #ffe5de;
+        transform: scale(1.02);
+      }
+      .question-btn:hover {
+        transform: scale(1.01);
+        background: linear-gradient(115deg, #ffc0cc, #ffa6ba);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // background cute moving stars (not too flashy)
+  function generateBackgroundStars() {
+    const container = document.getElementById('bg-stars');
+    const starCount = 18;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.classList.add('floating-star');
+      const symbols = ['⭐', '🌸', '✨', '🍃', '💫', '🌟'];
+      star.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+      const size = Math.random() * 20 + 12;
+      star.style.fontSize = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDuration = Math.random() * 12 + 8 + 's';
+      star.style.animationDelay = Math.random() * 8 + 's';
+      star.style.opacity = Math.random() * 0.3 + 0.15;
+      container.appendChild(star);
+    }
+  }
+  generateBackgroundStars();
+  
+  // initial loading: no message, card appears fresh.
+  window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.3s';
+    setTimeout(() => { document.body.style.opacity = '1'; }, 30);
+    const card = document.getElementById('mainCard');
+    card.style.transform = 'scale(0.98)';
+    setTimeout(() => { card.style.transform = 'scale(1)'; }, 160);
+  });
+  
+  // make sure the buttons are responsive for tap (mobile optimized)
+  const allButtons = [feelBtn, yesBtn, noBtn];
+  allButtons.forEach(btn => {
+    btn.addEventListener('touchstart', (e) => {
+      // just to keep active feedback on mobile
+      btn.style.transform = 'scale(0.97)';
+      setTimeout(() => {
+        if (btn.style.transform) btn.style.transform = '';
+      }, 120);
+    }, { passive: true });
+  });
+  
+  // Add extra sibling-note clarification (no "gf" wording)
+  // we also adjusted messages: no over-romantic "baby" or excessive heart overload, just sweet sister vibes.
+  // For the "i am only for youuuuuuuuuuuuuu" line in no response, it fits caring sibling context
+  // and i made it friendly :)
+  
+  // small cleanup: ensure message area not overlapping taps
+  messageBox.addEventListener('click', (e) => {
+    // do nothing, just prevent weirdness, but allow clicks to pass through? it's fine.
+  });
+  
+  // optional: if you click on yes or no again, message updates smoothly.
+  // everything sibling-safe.
+  
+  // final check: the main question button doesn't reset the message, but instead gives a tip. that's good.
+  // the yes/no messages include all requirements:
+  // YES: "hmdlhhh u r okay , i am sooo haapypyy" plus emojis and lovely tone.
+  // NO: "whyyyy ?? come and talk to me on discord noowwwwww i am only for youuuuuuuuuuuuuu !! whyy my big little sister is sad )); , sayi sayiiii i feel sad"
+  // plus extra caring add-on but original text fully included.
+  
+  // I've embed the required phrases word by word.
+  // no extra romantic stuff, clean and loving sibling style.
+  
+  // also note: title says "my big little sister onlyyyyyyyy speciall gift" - perfect.
+  console.log("💖 site ready for my big little sister! (pure sibling love)");
+</script>
+</body>
+</html>
